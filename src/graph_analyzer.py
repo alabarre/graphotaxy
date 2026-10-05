@@ -12,9 +12,9 @@ To use a GraphAnalyzer:
     analyzer.print_summary_of_findings()               # print results
 
 """
-import json
 # Imports -----------------------------------------------------------------------------------------
 # ----- Standard imports --------------------------------------------------------------------------
+import json
 import subprocess
 import sys
 import threading
@@ -33,7 +33,7 @@ import networkx as nx
 from tqdm import tqdm
 
 # ----- My imports --------------------------------------------------------------------------------
-from cache_utils import clear_function_caches, get_cached_non_recognizers
+from cache_utils import clear_function_caches, get_cached_functions
 from classification_digraph import ClassificationDigraph
 from graph_recognition.misc_algo import number_of_nodes, number_of_edges
 from graph_recognition.recognizers_utils import undecorated_function, disable_lru_cache
@@ -53,7 +53,7 @@ from readwrite import process_graphs, number_of_graphs_in_file
 class GraphAnalyzer:
     """The class responsible for classifying a bunch of undirected graphs."""
 
-    def __init__(self, run_exponential_algos: bool=False) -> None:
+    def __init__(self, run_exponential_algos: bool = False) -> None:
         """
         Initializes all data structures.
         """
@@ -202,8 +202,8 @@ class GraphAnalyzer:
 
         # record functions whose caches need to be cleared and which are not recognizers; these
         # include all such functions defined in the graph_recognition module
-        other_caches_to_clear = set.union(*(
-            get_cached_non_recognizers("graph_recognition." + module.replace(".py", ""))
+        module_caches_to_clear = set.union(*(
+            get_cached_functions("graph_recognition." + module[:-3])
             for module in listdir("graph_recognition") if module.endswith(".py")
         ))
         # finally, start the analysis
@@ -262,13 +262,6 @@ class GraphAnalyzer:
                             stats["total"] += elapsed
                             stats["max"] = max(stats["max"], elapsed)
 
-                # for testing purposes:
-                '''
-                order = "by-id" if self.sort_recognizers_by_id else "smart"
-                self.export_classification_statuses(
-                    f"classification-{order}-{self.num_graphs + 1}.json"
-                )
-                '''
                 # current graph has been classified, update stats:
                 self.update_classes_stats(self.classification)
                 if self.gss_crashed:
@@ -280,9 +273,9 @@ class GraphAnalyzer:
                 hits, misses = clear_function_caches(called_recognizers)  # all called recognizers
                 self.hits_and_misses["hits"] += hits
                 self.hits_and_misses["misses"] += misses
-                # clear_subgraph_cache(graph)  # everything related to subgraph matching
+
                 clear_all_subgraph_caches()  # everything related to subgraph matching
-                clear_function_caches(other_caches_to_clear)  # and all other cached functions
+                clear_function_caches(module_caches_to_clear - called_recognizers)  # and all other cached functions
                 self.active_progress_bars.pop().close()
 
         self.stop_refresh = True

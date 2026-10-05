@@ -33,11 +33,22 @@ def clear_function_caches(functions: Iterable[Callable]) -> Tuple[int, int]:
 
     return hits, misses
 
+
+def get_cached_functions(module_name: str, package: str = None) -> Set[Callable]:
+    """
+    Returns cached functions exposed by the given module, including recognizers and auxiliary functions.
+    """
+    module = import_module(module_name, package)
+    return {
+        obj for obj in vars(module).values()
+        if callable(getattr(obj, "cache_info", None))
+           and callable(getattr(obj, "cache_clear", None))
+    }
+
+
 def get_cached_non_recognizers(module_name: str, package: object = None) -> Set[Callable]:
     """
     Returns all functions from module_name that have been decorated with lru_cache.
-
-    >>> sorted(map(lambda x: x.__name__, get_cached_non_recognizers("graph_recognition.misc_algo")))
 
     :param module_name:
     :param package:
@@ -45,7 +56,6 @@ def get_cached_non_recognizers(module_name: str, package: object = None) -> Set[
     """
     module = import_module(module_name, package)
     return {
-        obj for obj in vars(module).values()
-        if getattr(obj, "cache_info", None) is not None  # function is cached
-           and getattr(obj, "class_id", None) is None  # but it is not a recognizer
+        obj for obj in get_cached_functions(module, package)
+        if getattr(obj, "class_id", None) is None  # check that function is NOT a recognizer
     }
