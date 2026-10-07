@@ -75,6 +75,7 @@ _PATTERN_STATS = dict()
 # this variable allows us to disable propagations that are carried out in SubgraphMatcher
 _DISABLE_FISC_PROPAGATIONS = False
 
+
 # Classes -----------------------------------------------------------------------------------------
 class SubgraphMatcher:
     """
@@ -155,9 +156,9 @@ class SubgraphMatcher:
 
         # O(1) verifications ----------------------------------------------------------------------
         g_n = number_of_nodes(self._graph)
-        p_n = _query_pattern_property(pattern, number_of_nodes)
+        p_n = _query_pattern_property(path_to_pattern_lad, pattern, number_of_nodes)
         g_m = number_of_edges(self._graph)
-        p_m = _query_pattern_property(pattern, number_of_edges)
+        p_m = _query_pattern_property(path_to_pattern_lad, pattern, number_of_edges)
 
         # if graph has fewer vertices or edges than pattern, then it cannot contain the pattern
         if g_n < p_n or g_m < p_m:
@@ -171,7 +172,7 @@ class SubgraphMatcher:
             return False
 
         # if graph's max degree is smaller than pattern's, then it cannot contain the pattern
-        pattern_ds = _query_pattern_property(pattern, degree_sequence)
+        pattern_ds = _query_pattern_property(path_to_pattern_lad, pattern, degree_sequence)
         if pattern.degree and pattern_ds[0] > self._graph_max_degree:
             return False
 
@@ -184,7 +185,7 @@ class SubgraphMatcher:
         if any(dp > dg for dp, dg in zip(pattern_ds, degree_sequence(self._graph))):
             return False
 
-        pattern_cods = _query_pattern_property(pattern, codegree_sequence)
+        pattern_cods = _query_pattern_property(path_to_pattern_lad, pattern, codegree_sequence)
         if any(cp > cg for cp, cg in zip(pattern_cods, codegree_sequence(self._graph))):
             return False
 
@@ -244,7 +245,10 @@ class SubgraphMatcher:
         # conditions that the pattern and the graph must satisfy in order for the graph to contain
         # the pattern.
         for recognizer in (is_bipartite, is_cograph):
-            if not _query_pattern_property(pattern, recognizer) and recognizer(self._graph):
+            if (
+                    not _query_pattern_property(path_to_pattern_lad, pattern, recognizer)
+                    and recognizer(self._graph)
+            ):
                 return False
 
         # NOTE: while in theory the same process could apply to more profitable recognizers with
@@ -640,8 +644,8 @@ def disable_fisc_propagations() -> None:
     _DISABLE_FISC_PROPAGATIONS = True
 
 
-
 # Private functions -------------------------------------------------------------------------------
+'''
 def _query_pattern_property(pattern: nx.Graph, _property: Callable):
     """
     Returns the cached property of the given pattern. Computes it beforehand if it is missing.
@@ -657,3 +661,26 @@ def _query_pattern_property(pattern: nx.Graph, _property: Callable):
         _PATTERN_STATS[pattern][_property] = _property(pattern)
 
     return _PATTERN_STATS[pattern][_property]
+'''
+
+
+# Temporary replacement:
+def _query_pattern_property(
+        pattern_path: str,
+        pattern: nx.Graph,
+        _property: Callable,
+):
+    """
+    Returns a cached property of a pattern identified by its LAD file path.
+
+    Cached values persist across classifications without retaining the
+    successive graph objects loaded from that file.
+    """
+    if pattern_path not in _PATTERN_STATS:
+        _PATTERN_STATS[pattern_path] = {}
+
+    properties = _PATTERN_STATS[pattern_path]
+    if _property not in properties:
+        properties[_property] = _property(pattern)
+
+    return properties[_property]
