@@ -33,6 +33,7 @@ import networkx as nx
 from tqdm import tqdm
 
 # ----- My imports --------------------------------------------------------------------------------
+from benchmark_status_export import export_if_requested
 from cache_utils import clear_function_caches, get_cached_functions
 from classification_digraph import ClassificationDigraph
 from graph_recognition.misc_algo import number_of_nodes, number_of_edges
@@ -263,6 +264,7 @@ class GraphAnalyzer:
                             stats["max"] = max(stats["max"], elapsed)
 
                 # current graph has been classified, update stats:
+                export_if_requested(self)
                 self.update_classes_stats(self.classification)
                 if self.gss_crashed:
                     print("[WARNING] the glasgow subgraph or clique solver crashed")
@@ -357,22 +359,16 @@ class GraphAnalyzer:
                 # propagate findings using exclusion relationships if possible; class_id might be
                 # known under different names in isgci_exclusion_graph, so we first need to find
                 # them
-                for equiv_id in {eq_id for _, eq_id in self.equivalences[class_id]} | {class_id}:
-                    if self.isgci_exclusion_graph.has_node(equiv_id):
-                        # use exclusions attached to this class, its superclasses, and their
-                        # equivalent identifiers; sort result to facilitate reproductibility
-                        for excluded_class in sorted(
-                                self.excluded_classes_from_membership(class_id)
-                        ):
-                            if classification.has_open_node(excluded_class):
-                                self.discarded_due_to_exclusion += len(
-                                    classification.label_and_propagate(
-                                        excluded_class,
-                                        False,
-                                        f"excluded by membership in {class_id} "
-                                        "or one of its superclasses",
-                                    )
-                                )
+                for excluded_class in sorted(self.excluded_classes_from_membership(class_id)):
+                    if classification.has_open_node(excluded_class):
+                        self.discarded_due_to_exclusion += len(
+                            classification.label_and_propagate(
+                                excluded_class,
+                                False,
+                                f"excluded by membership in {class_id} "
+                                "or one of its superclasses",
+                            )
+                        )
 
             # note: it is tempting to propagate findings when the graph is NOT a member of the
             # class and the class admits a FISC of size one, since in this case we could conclude

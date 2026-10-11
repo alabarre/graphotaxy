@@ -911,7 +911,7 @@ def is_gc_671(graph: nx.Graph) -> bool:
     return is_k4_free(graph) and is_p5_free(graph)
 
 
-@assign_inherited_fisc()
+@assign_fisc(["butterfly", "gem"])
 @assign_class_id("gc_871")
 @lru_cache(maxsize=None)
 def is_gc_871(graph: nx.Graph) -> bool:
@@ -990,7 +990,7 @@ def is_house_p2_u_p3_free(graph: nx.Graph) -> bool:
     return is_house_free(graph) and is_h_free(graph, ["P_{2} U P_{3}"])
 
 
-@assign_inherited_fisc()
+@assign_fisc(["gem", "W_{4}"])
 @assign_class_id("gc_700")
 @lru_cache(maxsize=None)
 def is_gc_700(graph: nx.Graph) -> bool:

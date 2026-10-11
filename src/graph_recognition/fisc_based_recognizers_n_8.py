@@ -21,8 +21,9 @@ from functools import lru_cache
 # ----- Third-party imports -----------------------------------------------------------------------
 import networkx as nx
 
+from graph_recognition.fisc_based_recognizers_n_4 import is_c4_free, is_co_claw_free, is_claw_free, is_co_diamond_free
 # ----- My imports --------------------------------------------------------------------------------
-from graph_recognition.fisc_based_recognizers_n_5 import is_p5_free, is_k23_free, is_k14_free, is_c5_free, is_co_p_free
+from graph_recognition.fisc_based_recognizers_n_5 import is_p5_free, is_k14_free, is_c5_free, is_co_p_free
 from graph_recognition.fisc_based_recognizers_n_6 import is_p6_free, is_e_free, is_p2up4_free
 from graph_recognition.fisc_based_recognizers_n_7 import is_p7_free, is_co_p7_free
 from graph_recognition.misc_algo import (
@@ -36,7 +37,7 @@ from graph_recognition.profitable_hereditary_n import (
     is_split,
     is_p3_free,
     is_2k2_free, is_chordal, is_bipartite, is_co_bipartite, is_maximum_degree_4,
-    is_planar_and_maximum_degree_3, is_co_maximum_degree_4,
+    is_planar_and_maximum_degree_3, is_co_maximum_degree_4, is_line, is_mock_threshold,
 )
 from graph_recognition.profitable_hereditary_n_2 import (
     is_co_gem_free, is_co_chordal,
@@ -47,7 +48,6 @@ from graph_recognition.profitable_hereditary_n_3 import (
     is_girth_at_least_9,
     is_co_p3_free, is_claw_diamond_free,
 )
-from graph_recognition.fisc_based_recognizers_n_4 import is_c4_free, is_co_claw_free, is_claw_free, is_co_diamond_free
 from graph_recognition.recognizers_utils import (
     assign_class_id,
     current_module_recognizers,
@@ -977,34 +977,7 @@ def is_line_and_mock_threshold(graph: nx.Graph) -> bool:
     @param graph:
     @return:
     """
-    # the straightforward option:
-    #
-    # return is_line(graph) and is_mock_threshold(graph)
-    #
-    # takes too long because of is_mock_threshold. Instead, we use the FISC
-    # from https://doi.org/10.1016/j.disc.2018.04.023 :
-    # G contains no cycle of length at least 5 and none of the twelve graphs
-    # shown in Fig. 4.
-    return (
-            nx.girth(graph) < 5
-            and is_k23_free(graph)
-            and is_h_free(
-        graph,
-        [
-            "2K_{1,3}",
-            "claw U triangle",
-            "2K_{3}",
-            "K_{3} U C_{4}",
-            "K_{1,3} U C_{4}",
-            "fish",
-            "2C_{4}",
-            "X_{27}",
-            "X_{84}",
-            "X_{85}",
-            "friendship_{3}",
-        ],
-    )
-    )
+    return is_line(graph) and is_mock_threshold(graph)
 
 
 # This code segment must always be at the END of a recognizer file --------------------------------

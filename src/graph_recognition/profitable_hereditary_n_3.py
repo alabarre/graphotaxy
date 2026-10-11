@@ -517,13 +517,6 @@ def is_auto_1444(graph: nx.Graph) -> bool:
     return is_paw_free(graph) and is_3k1_free(graph)
 
 
-@assign_fisc(
-    [
-        "3K_{1}",
-        "P_{3}",
-        "co(P_{3})",
-    ]
-)  # fisc obtained by computing the basis of all non locally connected smallgraphs
 @assign_class_id("gc_932")
 @lru_cache(maxsize=None)
 def is_locally_connected(graph: nx.Graph) -> bool:
@@ -669,6 +662,7 @@ def is_co_locally_bipartite(graph: nx.Graph) -> bool:
         for cc in co_connected_components(graph)
     )
 
+
 @assign_fisc(["co-paw"])
 @assign_class_id("gc_915")
 @lru_cache(maxsize=None)
@@ -709,6 +703,7 @@ def is_co_paw_free(graph: nx.Graph) -> bool:
                         return False
 
     return True
+
 
 # This code segment must always be at the END of a recognizer file --------------------------------
 RECOGNIZERS = current_module_recognizers(

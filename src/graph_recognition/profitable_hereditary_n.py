@@ -1721,8 +1721,8 @@ def is_gc_1312(graph: nx.Graph) -> bool:
 @lru_cache(maxsize=None)
 def is_line(graph: nx.Graph) -> bool:
     """
-    A graph G is a line graph if the edges of G can be partitioned into maximal complete subgraphs
-    such that no vertex lies in more than two of the subgraphs.
+    A graph is a line graph iff its edges can be partitioned into cliques such that each vertex
+    belongs to at most two of them.
 
     https://www.graphclasses.org/classes/gc_249.html
 
@@ -2567,7 +2567,9 @@ def is_mock_threshold(graph: nx.Graph) -> bool:
 
     https://www.graphclasses.org/classes/gc_1289
 
-    Complexity: O(m+n) < O(n^10) (naïve).
+    Complexity: O(n^2+m) < O(n^10) (naïve).
+
+    TODO move to appropriate file (profitable_hereditary_n_2)
 
     :type graph: networkx.Graph
     :param graph:

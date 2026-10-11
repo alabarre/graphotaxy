@@ -30,7 +30,7 @@ from graph_recognition.misc_algo import (
     is_connected,
     is_h_u_k1_free,
     co_connected_components, complement_as_adj_mat, connected_components, is_regular, is_complete, neighbors,
-    number_of_nodes, number_of_edges, induces_cycle, vertices_by_increasing_degree, )
+    number_of_nodes, number_of_edges, vertices_by_increasing_degree, )
 from graph_recognition.online_algo import online_is_bipartite
 from graph_recognition.profitable_hereditary_n import (
     is_chordal,
@@ -449,15 +449,30 @@ def is_line_graph_of_planar_cubic_bipartite_graph(graph: nx.Graph) -> bool:
 @lru_cache(maxsize=None)
 def is_locally_chordal(graph: nx.Graph | HalfAdjacencyMatrix) -> bool:
     """
-    A graph is locally chordal if the open neighborhood of each vertex induces a chordal graph.
-
-    https://www.graphclasses.org/classes/gc_1251.html
-
-    :param graph:
-    :return:
+    Returns True iff the open neighbourhood of every vertex
+    induces a chordal graph.
     """
-    for v, d in graph.degree:
-        if d > 3 and induces_cycle(graph, neighbors(graph, v)):
+    for v, degree in graph.degree:
+        if degree < 4:
+            continue
+
+        neighbourhood = neighbors(graph, v)
+
+        if isinstance(graph, nx.Graph):
+            induced = graph.subgraph(neighbourhood)
+        else:
+            # Build a NetworkX graph for the chordality test.
+            from itertools import combinations
+
+            induced = nx.Graph()
+            induced.add_nodes_from(neighbourhood)
+            induced.add_edges_from(
+                (a, b)
+                for a, b in combinations(neighbourhood, 2)
+                if graph.has_edge(a, b)
+            )
+
+        if not nx.is_chordal(induced):
             return False
 
     return True

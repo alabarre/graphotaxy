@@ -186,7 +186,8 @@ class SubgraphMatcher:
             return False
 
         pattern_cods = _query_pattern_property(path_to_pattern_lad, pattern, codegree_sequence)
-        if any(cp > cg for cp, cg in zip(pattern_cods, codegree_sequence(self._graph))):
+        # compare co-degrees in non-increasing order, as for degrees
+        if any(cp > cg for cp, cg in zip(reversed(pattern_cods), reversed(codegree_sequence(self._graph)))):
             return False
 
         # O(m+n) verifications --------------------------------------------------------------------

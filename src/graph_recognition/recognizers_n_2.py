@@ -47,7 +47,6 @@ for __i, function in enumerate(__functions_to_cache):
 
 
 # Recognizers -------------------------------------------------------------------------------------
-@assign_inherited_fisc()
 @assign_class_id("gc_1181")
 @lru_cache(maxsize=None)
 def is_apex(graph: nx.Graph) -> bool:
