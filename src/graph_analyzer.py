@@ -349,6 +349,14 @@ class GraphAnalyzer:
                 self.discarded_due_to_propagation += len(
                     classification.label_and_propagate(class_id, result, reason)
                 )
+                
+            else:
+                category = classification.positive if result else classification.negative
+                classification.nodes[class_id].update(
+                    category=category,
+                    color=classification.node_colors[category],
+                    reason=reason,
+                )
             # additional propagations can be achieved if graph is a member of the given class
             if result:
                 # if graph is a member of class and the recognizer has a FISC, then no subgraph in
@@ -714,6 +722,10 @@ class GraphAnalyzer:
 
         print()
         print(underlined("ISGCI statistics"))
+        print(
+            f"- classification universe size: "
+            f"{self.prototype_classification_digraph.number_of_nodes()}"
+        )
 
         for key, val in isgci_version_info().items():
             print(f"- {key}: {val}")

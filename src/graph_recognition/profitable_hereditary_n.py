@@ -2674,6 +2674,8 @@ def is_cactus(graph: nx.Graph) -> bool:
     """
     A graph is a cactus if every edge is part of at most one cycle.
 
+    Following the definition of ISGCI class gc_108, connectedness is not required.
+
     This is not the same as being diamond-free: the graph might contain larger cycles that share an
     edge. The partial FISC of this graph class is obtained by listing those smallgraphs that can be
     viewed as "glued cycles".
@@ -2691,9 +2693,6 @@ def is_cactus(graph: nx.Graph) -> bool:
     # since cycles must be edge disjoint, if graph is a cactus graph, then every cycle contributes
     # one edge more than what is allowed in a tree; therefore, we cannot have more than 2n-2 edges
     if number_of_edges(graph) > 2 * number_of_nodes(graph) - 2:
-        return False
-
-    if not is_connected(graph):
         return False
 
     # every biconnected component must be a cycle or a single edge

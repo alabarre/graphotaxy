@@ -126,7 +126,7 @@ def parse_output(text, timing):
             raise ValueError(f'Expected exactly one summary match for {pattern!r}; found {len(matches)}')
         return matches[0]
     size = required(r'^Analyzed\s+(\d+)\s+graphs?\s+on\s+(\d+)\s+nodes?\s+and\s+(\d+)\s+edges?')
-    classes = required(r'^\s*-\s*number of classes:\s*(\d+)\s*$')
+    classes = required(r'^\s*-\s*classification universe size:\s*(\d+)\s*$')
     unknown = required(r'^We have\s+(?:between\s+(\d+)\s+and\s+(\d+)|(\d+))\s+classes with unknown status\.')
     count, n, m = map(int, size.groups())
     total = int(classes[1])
