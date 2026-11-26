@@ -567,14 +567,16 @@ def main() -> None:
     )
 
     args = parser.parse_args()
-
+    
     if args.update_all:
         download_isgci(args.download_db)
         isgci_ids_to_names(force_rebuild=True)
         isgci_recognition_statuses(force_rebuild=True)
-        isgci_equivalences(force_rebuild=True)
-        reduced_isgci_inclusion_graph(ISGCI_DIR, force_rebuild=True)
 
+        # rebuild the inclusion graph BEFORE using it to compute equivalences
+        reduced_isgci_inclusion_graph(ISGCI_DIR, force_rebuild=True)
+        isgci_equivalences(force_rebuild=True)
+    
     elif args.download_db:
         download_isgci(args.download_db)
 
