@@ -2194,24 +2194,19 @@ def is_caterpillar(graph: nx.Graph | HalfAdjacencyMatrix) -> bool:
 @lru_cache(maxsize=None)
 def is_lobster(graph: nx.Graph | HalfAdjacencyMatrix) -> bool:
     """
-    A lobster is a graph such that when we delete its leaves, we obtain a caterpillar.
+    Returns True iff every connected component is a lobster.
 
-    https://www.graphclasses.org/classes/gc_1341.html
+    This follows the componentwise convention of ISGCI class gc_1341.
+    The empty graph is accepted.
 
-    Complexity: O(m+n) < at least O(n^10) (naïve)
-
-    @type graph: nx.Graph
-    @param graph:
-    @return:
+    Complexity: O(m+n).
     """
-    # single node or single edge
-    if number_of_nodes(graph) == 1 or number_of_nodes(graph) == 2 and number_of_edges(graph) == 1:
-        return True
+    if not is_forest(graph):
+        return False
 
-    # returns True iff subgraph induced by all nonleaves is a caterpillar
-    return is_tree(graph) and is_caterpillar(  # just to avoid building subgraph if possible
-        graph.subgraph(n for n, d in graph.degree if d != 1)
-    )
+    # Remove all leaves simultaneously, then test the remaining forest.
+    non_leaves = frozenset(v for v, d in graph.degree if d != 1)
+    return is_caterpillar(graph.subgraph(non_leaves))
 
 
 @assign_fisc(["P_{4}"])
