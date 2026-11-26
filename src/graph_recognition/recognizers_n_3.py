@@ -779,7 +779,6 @@ def is_co_interval(graph: nx.Graph) -> bool:
     )
 
 
-@assign_class_id("gc_96")
 @lru_cache(maxsize=None)
 def is_geodetic(graph: nx.Graph) -> bool:
     """
@@ -787,12 +786,13 @@ def is_geodetic(graph: nx.Graph) -> bool:
 
     https://www.graphclasses.org/classes/gc_96
 
-    Complexity: O(n^3), since at most two BFS are launched for every pair of vertices.
+    Complexity: O(n^2 * (n+m)), since at most two BFS are launched for every pair of vertices.
 
     @param graph:
     @return:
     """
-    # TODO connectivity issues, same convention problem as ISGCI
+    # Connected version; the ISGCI recogniser applies this test
+    # independently to each connected component.
     # if graph is disconnected, then some pairs of vertices are mutually unreachable
     if not is_connected(graph):
         return False
@@ -804,6 +804,22 @@ def is_geodetic(graph: nx.Graph) -> bool:
                 return False
 
     return True
+
+
+@assign_class_id("gc_96")
+@lru_cache(maxsize=None)
+def is_isgci_geodetic(graph: nx.Graph) -> bool:
+    """
+    Returns True iff every connected component is geodetic:
+    every pair of vertices in the same component has a unique
+    shortest path.
+
+    The empty graph is accepted.
+    """
+    return all(
+        is_geodetic(graph.subgraph(component))
+        for component in nx.connected_components(graph)
+    )
 
 
 # This code segment must always be at the END of a recognizer file --------------------------------
