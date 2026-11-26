@@ -1546,7 +1546,6 @@ def is_co_maximum_degree_4(graph: nx.Graph) -> bool:
 @assign_fisc(
     ["triangle", "C_{4}", "C_{5}", "C_{6}", "C_{7}", "C_{8}"]
 )  # partial fisc: graph is cycle-free
-@assign_class_id("gc_342")
 @lru_cache(maxsize=None)
 def is_tree(graph: nx.Graph | HalfAdjacencyMatrix) -> bool:
     """
@@ -1558,15 +1557,29 @@ def is_tree(graph: nx.Graph | HalfAdjacencyMatrix) -> bool:
 
     :type graph: networkx.Graph
     """
-    # TODO some tests are broken because "For inclusion purposes, ISGCI considers a graph in this
-    #  class iff every connected component is in this class.". This is mathematically incorrect, so
-    #  I'm keeping my version as is for the time being
+    # This utility tests connected trees, accepting the empty graph
+    # by convention. ISGCI class gc_342 is handled separately by
+    # is_isgci_tree, which follows ISGCI's componentwise convention.
 
     # artificially deciding that a graph without any node is a tree in order to avoid crashes when
     # function is called on empty subgraphs
     return not number_of_nodes(graph) or (
             len(graph) - 1 == number_of_edges(graph) and is_connected(graph)
     )
+
+
+@assign_fisc(["triangle", "C_{4}", "C_{5}", "C_{6}", "C_{7}", "C_{8}"])
+@assign_class_id("gc_342")
+@lru_cache(maxsize=None)
+def is_isgci_tree(graph: nx.Graph) -> bool:
+    """
+    Recognises ISGCI class gc_342 using its componentwise convention:
+    every connected component must be a tree, so the graph must
+    be a forest. The empty graph is accepted.
+
+    Complexity: O(m+n).
+    """
+    return is_forest(graph)
 
 
 @assign_fisc(["P_{3}"])
