@@ -2167,36 +2167,25 @@ def is_gc_1314(graph: nx.Graph) -> bool:
 @lru_cache(maxsize=None)
 def is_caterpillar(graph: nx.Graph | HalfAdjacencyMatrix) -> bool:
     """
-    A caterpillar is a tree that has a dominating path.
+    Returns True iff every connected component is a caterpillar.
 
-    https://www.graphclasses.org/classes/gc_784.html
+    This follows the componentwise convention of ISGCI class gc_784.
+    The empty graph is accepted.
 
-    Complexity: O(m+n) < at least O(n^7) (naïve)
-
-    :type graph: nx.Graph
-    :param graph:
-    :return:
+    Complexity: O(m+n).
     """
-    # trivial base cases
-    if not is_tree(graph):
+    if not is_forest(graph):
         return False
 
-    # single node or single edge
-    if number_of_nodes(graph) == 1 or number_of_nodes(graph) == 2 and number_of_edges(graph) == 1:
-        return True
+    # Remove all leaves simultaneously. Isolated vertices may remain.
+    non_leaves = frozenset(v for v, d in graph.degree if d != 1)
 
-    # returns True iff subgraph induced by all nonleaves is a path
-    non_leaves = frozenset(n for n, d in graph.degree if d != 1)
-
-    # A single non-leaf is a (degenerate) dominating path; this covers P_3 and stars.
-    if len(non_leaves) <= 1:
-        return True
-
-    # note: nx.is_path does not recognize paths ... so we check that pruned_graph is a tree with
-    # degree sequence 2, 2, ... 2, 1, 1
-    return sorted(
-        induced_subgraph_degrees(graph, non_leaves).values(), reverse=True
-    ) == [2] * (len(non_leaves) - 2) + [1, 1] and is_tree(graph.subgraph(non_leaves))
+    # An induced subgraph of a forest is a forest; maximum degree at
+    # most two therefore characterises a disjoint union of paths.
+    return all(
+        degree <= 2
+        for degree in induced_subgraph_degrees(graph, non_leaves).values()
+    )
 
 
 # partial fisc: graph is cycle-free
