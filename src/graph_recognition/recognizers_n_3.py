@@ -328,7 +328,6 @@ def number_of_common_neighbors_at_distance(graph: nx.Graph, u: Any, v: Any, w: A
     )
 
 
-@assign_class_id("gc_262")
 @lru_cache(maxsize=None)
 def is_pseudo_median(graph: nx.Graph) -> bool:
     """
@@ -378,6 +377,22 @@ def is_pseudo_median(graph: nx.Graph) -> bool:
                 return False
 
     return True
+
+
+@assign_class_id("gc_262")
+@lru_cache(maxsize=None)
+def is_isgci_pseudo_median(graph: nx.Graph) -> bool:
+    """
+    Returns True iff every connected component is pseudo-median.
+
+    Uses the componentwise extension consistent with the
+    inclusions recorded for ISGCI class gc_262.
+    The empty graph is accepted.
+    """
+    return all(
+        is_pseudo_median(graph.subgraph(component))
+        for component in nx.connected_components(graph)
+    )
 
 
 @lru_cache(maxsize=None)
