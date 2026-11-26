@@ -26,7 +26,7 @@ from graph_recognition.adjacency_matrix import HalfAdjacencyMatrix
 from graph_recognition.fisc_based_recognizers_n_5 import is_p5_free
 from graph_recognition.fisc_based_recognizers_n_6 import is_p6_free
 from graph_recognition.profitable_hereditary_n import (
-    is_chordal, is_tree, is_cograph, )
+    is_chordal, is_forest, is_cograph, )
 from graph_recognition.profitable_hereditary_n_2 import (
     is_co_t3_co_cycle_free, )
 from graph_recognition.recognizers_utils import (
@@ -40,20 +40,23 @@ from graph_recognition.subgraphs import is_h_free
 # Recognizers -------------------------------------------------------------------------------------
 
 # All recognizers for patterns on at most 10 vertices ---------------------------------------------
-@assign_inherited_fisc()
+@assign_inherited_fisc(default_fisc=["T_{3}", "X_{81}"])
 @assign_class_id("gc_620")
 @lru_cache(maxsize=None)
 def is_probe_interval_and_tree(graph: nx.Graph) -> bool:
     """
+    Recognises ISGCI class gc_620, equivalent to gc_621: (T_3, X_81, cycle)-free graphs.
 
     https://www.graphclasses.org/classes/gc_620
+
+    
+    Connectedness is not required: the graph must be a forest containing neither T_3 nor X_81 as an
+    induced subgraph.
 
     @param graph:
     @return:
     """
-    # NOTE: nothing constrains the graph to be connected, so we should test whether it's a forest,
-    # but ISGCI seems to implicitly assume connectedness
-    return is_tree(graph) and is_h_free(graph, ["T_{3}", "X_{81}"])
+    return is_forest(graph) and is_h_free(graph, ["T_{3}", "X_{81}"])
 
 
 @assign_inherited_fisc()
