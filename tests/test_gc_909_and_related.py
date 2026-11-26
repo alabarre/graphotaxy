@@ -25,9 +25,9 @@ import os
 import sys
 import unittest
 import networkx
-import graph_recognition.profitable_hereditary_n
 import graph_recognition.recognizers_n_2
 import graph_recognition.fisc_based_recognizers_n_7
+import graph_recognition.profitable_hereditary_n
 import graph_recognition.fisc_based_recognizers_n_6
 from readwrite import process_graphs
 
@@ -99,8 +99,8 @@ class Test_gc_909_and_related(unittest.TestCase):
 
     # Generated positive tests for ancestors of the base class:
 
-    def test_AUTO_329(self) -> None:
-        """Tests positive instances for class AUTO_329. AUTO_329 is an ancestor of gc_909."""
+    def test_gc_1344(self) -> None:
+        """Tests positive instances for class gc_1344. gc_1344 is an ancestor of gc_909."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -113,34 +113,7 @@ class Test_gc_909_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertTrue(
-                graph_recognition.fisc_based_recognizers_n_7.is_co_p7_free(graph),
-                "failed on graph number "
-                + str(num)
-                + " / "
-                + str(len(self.positive))
-                + " with node set "
-                + str(graph.nodes)
-                + " and edge set "
-                + str(graph.edges),
-            )
-
-        print("done.")
-
-    def test_gc_43(self) -> None:
-        """Tests positive instances for class gc_43. gc_43 is an ancestor of gc_909."""
-        print(
-            self._testMethodName.join("[]"),
-            "testing",
-            len(self.positive),
-            "graphs",
-            end=" ",
-        )
-        sys.stdout.flush()
-
-        # looping over enumerate so we can print failed instances
-        for num, graph in enumerate(self.positive):
-            self.assertTrue(
-                graph_recognition.profitable_hereditary_n.is_planar(graph),
+                graph_recognition.fisc_based_recognizers_n_6.is_k6_free(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -180,8 +153,8 @@ class Test_gc_909_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1344(self) -> None:
-        """Tests positive instances for class gc_1344. gc_1344 is an ancestor of gc_909."""
+    def test_gc_1181(self) -> None:
+        """Tests positive instances for class gc_1181. gc_1181 is an ancestor of gc_909."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -194,34 +167,7 @@ class Test_gc_909_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertTrue(
-                graph_recognition.fisc_based_recognizers_n_6.is_k6_free(graph),
-                "failed on graph number "
-                + str(num)
-                + " / "
-                + str(len(self.positive))
-                + " with node set "
-                + str(graph.nodes)
-                + " and edge set "
-                + str(graph.edges),
-            )
-
-        print("done.")
-
-    def test_gc_717(self) -> None:
-        """Tests positive instances for class gc_717. gc_717 is an ancestor of gc_909."""
-        print(
-            self._testMethodName.join("[]"),
-            "testing",
-            len(self.positive),
-            "graphs",
-            end=" ",
-        )
-        sys.stdout.flush()
-
-        # looping over enumerate so we can print failed instances
-        for num, graph in enumerate(self.positive):
-            self.assertTrue(
-                graph_recognition.profitable_hereditary_n.is_maximum_degree_4(graph),
+                graph_recognition.recognizers_n_2.is_apex(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -261,8 +207,8 @@ class Test_gc_909_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1139(self) -> None:
-        """Tests positive instances for class gc_1139. gc_1139 is an ancestor of gc_909."""
+    def test_gc_954(self) -> None:
+        """Tests positive instances for class gc_954. gc_954 is an ancestor of gc_909."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -275,7 +221,7 @@ class Test_gc_909_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertTrue(
-                graph_recognition.profitable_hereditary_n.is_maximum_degree_5(graph),
+                graph_recognition.profitable_hereditary_n.is_planar(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -315,8 +261,8 @@ class Test_gc_909_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1181(self) -> None:
-        """Tests positive instances for class gc_1181. gc_1181 is an ancestor of gc_909."""
+    def test_gc_1139(self) -> None:
+        """Tests positive instances for class gc_1139. gc_1139 is an ancestor of gc_909."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -329,7 +275,61 @@ class Test_gc_909_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertTrue(
-                graph_recognition.recognizers_n_2.is_apex(graph),
+                graph_recognition.profitable_hereditary_n.is_maximum_degree_5(graph),
+                "failed on graph number "
+                + str(num)
+                + " / "
+                + str(len(self.positive))
+                + " with node set "
+                + str(graph.nodes)
+                + " and edge set "
+                + str(graph.edges),
+            )
+
+        print("done.")
+
+    def test_gc_717(self) -> None:
+        """Tests positive instances for class gc_717. gc_717 is an ancestor of gc_909."""
+        print(
+            self._testMethodName.join("[]"),
+            "testing",
+            len(self.positive),
+            "graphs",
+            end=" ",
+        )
+        sys.stdout.flush()
+
+        # looping over enumerate so we can print failed instances
+        for num, graph in enumerate(self.positive):
+            self.assertTrue(
+                graph_recognition.profitable_hereditary_n.is_maximum_degree_4(graph),
+                "failed on graph number "
+                + str(num)
+                + " / "
+                + str(len(self.positive))
+                + " with node set "
+                + str(graph.nodes)
+                + " and edge set "
+                + str(graph.edges),
+            )
+
+        print("done.")
+
+    def test_AUTO_329(self) -> None:
+        """Tests positive instances for class AUTO_329. AUTO_329 is an ancestor of gc_909."""
+        print(
+            self._testMethodName.join("[]"),
+            "testing",
+            len(self.positive),
+            "graphs",
+            end=" ",
+        )
+        sys.stdout.flush()
+
+        # looping over enumerate so we can print failed instances
+        for num, graph in enumerate(self.positive):
+            self.assertTrue(
+                graph_recognition.fisc_based_recognizers_n_7.is_co_p7_free(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
