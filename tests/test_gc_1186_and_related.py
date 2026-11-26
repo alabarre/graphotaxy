@@ -26,9 +26,9 @@ import sys
 import unittest
 import networkx
 import networkx.algorithms.distance_regular
-import graph_recognition.misc_algo
 import graph_recognition.recognizers_n_2
 import graph_recognition.profitable_hereditary_n_2
+import graph_recognition.misc_algo
 from readwrite import process_graphs
 
 
@@ -99,33 +99,6 @@ class Test_gc_1186_and_related(unittest.TestCase):
 
     # Generated positive tests for ancestors of the base class:
 
-    def test_gc_1189(self) -> None:
-        """Tests positive instances for class gc_1189. gc_1189 is an ancestor of gc_1186."""
-        print(
-            self._testMethodName.join("[]"),
-            "testing",
-            len(self.positive),
-            "graphs",
-            end=" ",
-        )
-        sys.stdout.flush()
-
-        # looping over enumerate so we can print failed instances
-        for num, graph in enumerate(self.positive):
-            self.assertTrue(
-                graph_recognition.profitable_hereditary_n_2.is_deza(graph),
-                "failed on graph number "
-                + str(num)
-                + " / "
-                + str(len(self.positive))
-                + " with node set "
-                + str(graph.nodes)
-                + " and edge set "
-                + str(graph.edges),
-            )
-
-        print("done.")
-
     def test_gc_1185(self) -> None:
         """Tests positive instances for class gc_1185. gc_1185 is an ancestor of gc_1186."""
         print(
@@ -141,33 +114,6 @@ class Test_gc_1186_and_related(unittest.TestCase):
         for num, graph in enumerate(self.positive):
             self.assertTrue(
                 graph_recognition.profitable_hereditary_n_2.is_strongly_regular(graph),
-                "failed on graph number "
-                + str(num)
-                + " / "
-                + str(len(self.positive))
-                + " with node set "
-                + str(graph.nodes)
-                + " and edge set "
-                + str(graph.edges),
-            )
-
-        print("done.")
-
-    def test_gc_1188(self) -> None:
-        """Tests positive instances for class gc_1188. gc_1188 is an ancestor of gc_1186."""
-        print(
-            self._testMethodName.join("[]"),
-            "testing",
-            len(self.positive),
-            "graphs",
-            end=" ",
-        )
-        sys.stdout.flush()
-
-        # looping over enumerate so we can print failed instances
-        for num, graph in enumerate(self.positive):
-            self.assertTrue(
-                graph_recognition.recognizers_n_2.is_edge_regular(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -222,6 +168,60 @@ class Test_gc_1186_and_related(unittest.TestCase):
         for num, graph in enumerate(self.positive):
             self.assertTrue(
                 networkx.algorithms.distance_regular.is_distance_regular(graph),
+                "failed on graph number "
+                + str(num)
+                + " / "
+                + str(len(self.positive))
+                + " with node set "
+                + str(graph.nodes)
+                + " and edge set "
+                + str(graph.edges),
+            )
+
+        print("done.")
+
+    def test_gc_1189(self) -> None:
+        """Tests positive instances for class gc_1189. gc_1189 is an ancestor of gc_1186."""
+        print(
+            self._testMethodName.join("[]"),
+            "testing",
+            len(self.positive),
+            "graphs",
+            end=" ",
+        )
+        sys.stdout.flush()
+
+        # looping over enumerate so we can print failed instances
+        for num, graph in enumerate(self.positive):
+            self.assertTrue(
+                graph_recognition.profitable_hereditary_n_2.is_deza(graph),
+                "failed on graph number "
+                + str(num)
+                + " / "
+                + str(len(self.positive))
+                + " with node set "
+                + str(graph.nodes)
+                + " and edge set "
+                + str(graph.edges),
+            )
+
+        print("done.")
+
+    def test_gc_1188(self) -> None:
+        """Tests positive instances for class gc_1188. gc_1188 is an ancestor of gc_1186."""
+        print(
+            self._testMethodName.join("[]"),
+            "testing",
+            len(self.positive),
+            "graphs",
+            end=" ",
+        )
+        sys.stdout.flush()
+
+        # looping over enumerate so we can print failed instances
+        for num, graph in enumerate(self.positive):
+            self.assertTrue(
+                graph_recognition.recognizers_n_2.is_edge_regular(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "

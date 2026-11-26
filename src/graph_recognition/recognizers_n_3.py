@@ -245,7 +245,6 @@ def is_dismantlable(graph: nx.Graph) -> bool:
 
 
 @assign_inherited_fisc()
-@assign_class_id("gc_50")
 @lru_cache(maxsize=None)
 def is_modular(graph: nx.Graph) -> bool:
     """
@@ -261,8 +260,23 @@ def is_modular(graph: nx.Graph) -> bool:
     """
     # alternative characterization that yields a faster recognition algorithm: connected,
     # triangle free, and pseudo-modular
-    # TODO see is_tree, same issue with ISGCI not following the same conventions
     return is_connected(graph) and is_triangle_free(graph) and is_pseudo_modular(graph)
+
+
+@assign_inherited_fisc()
+@assign_class_id("gc_50")
+@lru_cache(maxsize=None)
+def is_isgci_modular(graph: nx.Graph) -> bool:
+    """
+    Returns True iff every connected component is modular.
+
+    Uses the componentwise pseudo-modular recogniser and
+    ISGCI's equivalence:
+    modular = pseudo-modular and triangle-free.
+
+    The empty graph is accepted.
+    """
+    return is_triangle_free(graph) and is_isgci_pseudo_modular(graph)
 
 
 @assign_class_id("gc_211")
