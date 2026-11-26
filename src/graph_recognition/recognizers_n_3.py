@@ -380,7 +380,6 @@ def is_pseudo_median(graph: nx.Graph) -> bool:
     return True
 
 
-@assign_class_id("gc_203")
 @lru_cache(maxsize=None)
 def is_pseudo_modular(graph: nx.Graph) -> bool:
     """
@@ -437,6 +436,22 @@ def is_pseudo_modular(graph: nx.Graph) -> bool:
                     return False
 
     return True
+
+
+@assign_class_id("gc_203")
+@lru_cache(maxsize=None)
+def is_isgci_pseudo_modular(graph: nx.Graph) -> bool:
+    """
+    Returns True iff every connected component is pseudo-modular.
+
+    This componentwise extension agrees with the 3-Helly
+    property used by ISGCI (gc_203, equivalent to gc_201).
+    The empty graph is accepted.
+    """
+    return all(
+        is_pseudo_modular(graph.subgraph(component))
+        for component in nx.connected_components(graph)
+    )
 
 
 @assign_class_id("gc_600")

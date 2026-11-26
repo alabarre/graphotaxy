@@ -25,9 +25,9 @@ import os
 import sys
 import unittest
 import networkx
+import graph_recognition.fisc_based_recognizers_n_10
 import graph_recognition.recognizers_n
 import graph_recognition.profitable_hereditary_n
-import graph_recognition.fisc_based_recognizers_n_10
 from readwrite import process_graphs
 
 
@@ -123,8 +123,8 @@ class Test_gc_1362_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_784(self) -> None:
-        """Tests negative instances for class gc_784. gc_784 is a descendant of excluded class gc_342."""
+    def test_gc_1247(self) -> None:
+        """Tests negative instances for class gc_1247. gc_1247 is a descendant of excluded class gc_342."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -137,7 +137,7 @@ class Test_gc_1362_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_caterpillar(graph),
+                graph_recognition.profitable_hereditary_n.is_k2_free(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -150,8 +150,8 @@ class Test_gc_1362_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1307(self) -> None:
-        """Tests negative instances for class gc_1307. gc_1307 is a descendant of excluded class gc_342."""
+    def test_gc_1309(self) -> None:
+        """Tests negative instances for class gc_1309. gc_1309 is a descendant of excluded class gc_342."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -164,7 +164,34 @@ class Test_gc_1362_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_gc_1307(graph),
+                graph_recognition.profitable_hereditary_n.is_gc_1309(graph),
+                "failed on graph number "
+                + str(num)
+                + " / "
+                + str(len(self.positive))
+                + " with node set "
+                + str(graph.nodes)
+                + " and edge set "
+                + str(graph.edges),
+            )
+
+        print("done.")
+
+    def test_gc_1298(self) -> None:
+        """Tests negative instances for class gc_1298. gc_1298 is a descendant of excluded class gc_342."""
+        print(
+            self._testMethodName.join("[]"),
+            "testing",
+            len(self.positive),
+            "graphs",
+            end=" ",
+        )
+        sys.stdout.flush()
+
+        # looping over enumerate so we can print failed instances
+        for num, graph in enumerate(self.positive):
+            self.assertFalse(
+                graph_recognition.profitable_hereditary_n.is_p4_cycle_free(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -204,8 +231,8 @@ class Test_gc_1362_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1300(self) -> None:
-        """Tests negative instances for class gc_1300. gc_1300 is a descendant of excluded class gc_342."""
+    def test_gc_1341(self) -> None:
+        """Tests negative instances for class gc_1341. gc_1341 is a descendant of excluded class gc_342."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -218,34 +245,7 @@ class Test_gc_1362_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_p3_triangle_free(graph),
-                "failed on graph number "
-                + str(num)
-                + " / "
-                + str(len(self.positive))
-                + " with node set "
-                + str(graph.nodes)
-                + " and edge set "
-                + str(graph.edges),
-            )
-
-        print("done.")
-
-    def test_gc_1309(self) -> None:
-        """Tests negative instances for class gc_1309. gc_1309 is a descendant of excluded class gc_342."""
-        print(
-            self._testMethodName.join("[]"),
-            "testing",
-            len(self.positive),
-            "graphs",
-            end=" ",
-        )
-        sys.stdout.flush()
-
-        # looping over enumerate so we can print failed instances
-        for num, graph in enumerate(self.positive):
-            self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_gc_1309(graph),
+                graph_recognition.profitable_hereditary_n.is_lobster(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -314,8 +314,8 @@ class Test_gc_1362_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1247(self) -> None:
-        """Tests negative instances for class gc_1247. gc_1247 is a descendant of excluded class gc_342."""
+    def test_gc_1307(self) -> None:
+        """Tests negative instances for class gc_1307. gc_1307 is a descendant of excluded class gc_342."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -328,7 +328,7 @@ class Test_gc_1362_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_k2_free(graph),
+                graph_recognition.profitable_hereditary_n.is_gc_1307(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -341,8 +341,8 @@ class Test_gc_1362_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1341(self) -> None:
-        """Tests negative instances for class gc_1341. gc_1341 is a descendant of excluded class gc_342."""
+    def test_gc_1300(self) -> None:
+        """Tests negative instances for class gc_1300. gc_1300 is a descendant of excluded class gc_342."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -355,7 +355,7 @@ class Test_gc_1362_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_lobster(graph),
+                graph_recognition.profitable_hereditary_n.is_p3_triangle_free(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
@@ -368,8 +368,8 @@ class Test_gc_1362_and_related(unittest.TestCase):
 
         print("done.")
 
-    def test_gc_1298(self) -> None:
-        """Tests negative instances for class gc_1298. gc_1298 is a descendant of excluded class gc_342."""
+    def test_gc_784(self) -> None:
+        """Tests negative instances for class gc_784. gc_784 is a descendant of excluded class gc_342."""
         print(
             self._testMethodName.join("[]"),
             "testing",
@@ -382,7 +382,7 @@ class Test_gc_1362_and_related(unittest.TestCase):
         # looping over enumerate so we can print failed instances
         for num, graph in enumerate(self.positive):
             self.assertFalse(
-                graph_recognition.profitable_hereditary_n.is_p4_cycle_free(graph),
+                graph_recognition.profitable_hereditary_n.is_caterpillar(graph),
                 "failed on graph number "
                 + str(num)
                 + " / "
