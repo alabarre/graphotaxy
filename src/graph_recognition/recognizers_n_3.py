@@ -196,18 +196,14 @@ def is_dismantlable(graph: nx.Graph) -> bool:
 
     def dominates_alive(u, v) -> bool:
         """
-        Checks whether u dominates v. Restricts the search for neighbors to "alive" vertices.
-
-        :param u:
-        :param v:
-        :return:
+        Returns whether N[v] is contained in N[u] in the remaining graph.
+        The vertices u and v must be distinct and alive.
         """
-        # u dominates v iff N[v] ⊆ N[u] ∪ {u}
-        # open-neighborhood version:
+        if u not in adj[v]:
+            return False
+
         nv = adj[v] & alive
         nu = adj[u] & alive
-
-        # remove u from N(v), because u may dominate v even though u∉N(u)
         nv.discard(u)
 
         return not (nv - nu)
