@@ -164,7 +164,6 @@ def is_dilworth_3(graph: nx.Graph) -> bool:
     return is_dilworth_k(graph, 3)
 
 
-@assign_class_id("gc_49")
 @lru_cache(maxsize=None)
 def is_dismantlable(graph: nx.Graph) -> bool:
     """
@@ -238,6 +237,21 @@ def is_dismantlable(graph: nx.Graph) -> bool:
         alive.remove(removed)
 
     return True
+
+
+@assign_class_id("gc_49")
+@lru_cache(maxsize=None)
+def is_isgci_dismantlable(graph: nx.Graph) -> bool:
+    """
+    Returns True iff every connected component is dismantlable.
+
+    Uses the componentwise convention for ISGCI classification.
+    The empty graph is accepted.
+    """
+    return all(
+        is_dismantlable(graph.subgraph(component))
+        for component in nx.connected_components(graph)
+    )
 
 
 @assign_inherited_fisc()
